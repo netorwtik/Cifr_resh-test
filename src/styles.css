@@ -1,0 +1,233 @@
+:root {
+  color: #1f2933;
+  background: #f4f6f8;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #c8d1dc;
+  border-radius: 6px;
+  color: #213547;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: #5d87a8;
+  color: #075985;
+}
+
+.app {
+  width: min(1280px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+.app__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.app__header h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.app__header p {
+  margin: 0;
+  color: #52616f;
+}
+
+.counter {
+  display: grid;
+  min-width: 112px;
+  justify-items: end;
+  color: #52616f;
+}
+
+.counter strong {
+  color: #0f172a;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(420px, calc(100vh - 230px));
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #d7dee7;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel__header h2 {
+  margin: 0 0 4px;
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.panel__header span,
+.scroll-marker {
+  color: #6b7785;
+  font-size: 14px;
+}
+
+.search-field,
+.add-form {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-field {
+  grid-template-columns: auto minmax(0, 1fr);
+  padding: 0 12px;
+  border: 1px solid #c8d1dc;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.search-field input,
+.add-form input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  border: 0;
+  outline: 0;
+  color: #111827;
+  background: transparent;
+}
+
+.add-form {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.add-form input {
+  padding: 0 12px;
+  border: 1px solid #c8d1dc;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.list {
+  overflow: auto;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 0;
+  padding-right: 4px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 8px 6px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #fbfcfd;
+}
+
+.row--draggable {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  cursor: grab;
+}
+
+.row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scroll-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  text-align: center;
+}
+
+.scroll-marker span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 800px) {
+  .app {
+    width: min(100% - 20px, 640px);
+    padding: 14px 0;
+  }
+
+  .app__header {
+    align-items: flex-start;
+  }
+
+  .app__header h1 {
+    font-size: 24px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    grid-template-rows: auto auto auto 520px;
+  }
+}
